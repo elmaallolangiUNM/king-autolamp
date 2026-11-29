@@ -119,12 +119,11 @@ export default function ContactPage() {
                     <h3 className="text-white font-semibold mb-2">Lokasi Toko</h3>
                     <p className="text-gray-mid text-sm mb-4">{storeConfig.store_address}</p>
                     <p className="text-gray-mid text-xs">
-                      Tambahkan Google Maps Embed URL di file .env.local
                       <br />
                       (NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL)
                     </p>
                   </div>
-                <a
+                  <a
                     href="https://maps.app.goo.gl/8CRAoimUK1a7dbuy8"
                     target="_blank"
                     rel="noopener noreferrer"
