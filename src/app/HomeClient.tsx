@@ -136,7 +136,7 @@ export default function HomeClient({ initialProducts, initialCategories, initial
               <Link href="/products?sort=best_seller" className="btn-ghost text-base px-8 py-4 justify-center">Shop Now <ChevronRight className="w-5 h-5" /></Link>
             </div>
             <div className="flex flex-wrap justify-center gap-10 mt-14 pt-8 border-t border-white/10">
-              {[{ label: 'Produk Tersedia', value: '500+' }, { label: 'Merek Kendaraan', value: '50+' }, { label: 'Pelanggan Puas', value: '2000+' }].map((stat) => (
+              {[{ label: 'Produk Tersedia', value: '300+' }, { label: 'Merek Kendaraan', value: '30+' }, { label: 'Pelanggan Puas', value: '500' }].map((stat) => (
                 <div key={stat.label}>
                   <div className="text-2xl font-bold text-white font-display">{stat.value}</div>
                   <div className="text-xs text-silver">{stat.label}</div>
@@ -283,7 +283,7 @@ export default function HomeClient({ initialProducts, initialCategories, initial
           )}
 
           <div className="mt-10 grid grid-cols-3 gap-4 border border-white/5 rounded-2xl bg-dark-200 p-6">
-            {[{ value: '500+', label: 'Unit Terpasang' }, { value: '4 Kota', label: 'Area Layanan' }, { value: '100%', label: 'Kepuasan Pelanggan' }].map((s) => (
+            {[{ value: '100+', label: 'Unit Terpasang' }, { value: '100%', label: 'Kepuasan Pelanggan' }].map((s) => (
               <div key={s.label} className="text-center">
                 <div className="text-2xl md:text-3xl font-bold text-white font-display">{s.value}</div>
                 <div className="text-silver text-xs mt-1">{s.label}</div>
