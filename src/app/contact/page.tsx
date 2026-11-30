@@ -98,12 +98,15 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Map placeholder */}
+          {/* Map */}
           <div>
-            <div className="bg-dark-200 border border-white/5 rounded-2xl overflow-hidden h-80 md:h-full min-h-80">
-              {process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL ? (
+            <div className="bg-dark-200 border border-white/10 rounded-2xl overflow-hidden flex flex-col h-96 md:h-full min-h-[380px]">
+              <div className="relative flex-1 min-h-[300px]">
                 <iframe
-                  src={process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL}
+                  src={
+                    process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL ||
+                    'https://maps.google.com/maps?q=Kingautolamp@-5.1357895,119.4619539&t=&z=16&ie=UTF8&iwloc=&output=embed'
+                  }
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
@@ -111,24 +114,23 @@ export default function ContactPage() {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   title="Lokasi KING AUTOLAMP"
+                  className="w-full h-full"
                 />
-              ) : (
-                <div className="h-full flex flex-col items-center justify-center gap-4 p-8 text-center">
-                  <MapPin className="w-12 h-12 text-primary" />
-                  <div>
-                    <h3 className="text-white font-semibold mb-2">Lokasi Toko</h3>
-                    <p className="text-gray-mid text-sm mb-4">{storeConfig.store_address}</p>
-                  </div>
-                  <a
-                    href="https://maps.app.goo.gl/8CRAoimUK1a7dbuy8"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-outline text-sm"
-                  >
-                    <MapPin className="w-4 h-4" /> Buka di Google Maps
-                  </a>
+              </div>
+              <div className="p-4 border-t border-white/5 bg-dark-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-white text-sm font-semibold">KING AUTOLAMP Makassar</p>
+                  <p className="text-gray-mid text-xs line-clamp-1">{storeConfig.store_address}</p>
                 </div>
-              )}
+                <a
+                  href="https://maps.app.goo.gl/8CRAoimUK1a7dbuy8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-outline text-xs py-2 px-3.5 flex-shrink-0"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-primary" /> Buka di Google Maps
+                </a>
+              </div>
             </div>
           </div>
         </div>
