@@ -136,7 +136,7 @@ export default function HomeClient({ initialProducts, initialCategories, initial
               <Link href="/products?sort=best_seller" className="btn-ghost text-base px-8 py-4 justify-center">Shop Now <ChevronRight className="w-5 h-5" /></Link>
             </div>
             <div className="flex flex-wrap justify-center gap-10 mt-14 pt-8 border-t border-white/10">
-              {[{ label: 'Produk Tersedia', value: '300+' }, { label: 'Merek Kendaraan', value: '30+' }, { label: 'Pelanggan Puas', value: '500' }].map((stat) => (
+              {[{ label: 'Produk Tersedia', value: '300+' }, { label: 'Merek Kendaraan', value: '30+' }, { label: 'Pelanggan Puas', value: '500+' }].map((stat) => (
                 <div key={stat.label}>
                   <div className="text-2xl font-bold text-white font-display">{stat.value}</div>
                   <div className="text-xs text-silver">{stat.label}</div>
