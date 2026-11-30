@@ -318,7 +318,7 @@ export default function HomeClient({ initialProducts, initialCategories, initial
           <div className="text-center mb-12">
             <p className="text-silver text-xs font-semibold tracking-widest uppercase mb-2">Ulasan Pelanggan</p>
             <h2 className="section-title">Customer Testimonials</h2>
-            <div className="accent-line" />
+            <div className="accent-line mx-auto" />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {TESTIMONIALS.map((t) => (
