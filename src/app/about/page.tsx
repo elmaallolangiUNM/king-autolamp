@@ -55,11 +55,11 @@ export default function AboutPage() {
           {/* Stats placed right below the sentence */}
           <div className="flex flex-wrap justify-center gap-12 mt-10 pt-8 border-t border-white/10 max-w-md mx-auto">
             <div>
-              <div className="text-3xl font-bold text-white font-display">500+</div>
+              <div className="text-3xl font-bold text-white font-display">100+</div>
               <div className="text-xs text-silver mt-1">Varian Produk</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-white font-display">2000+</div>
+              <div className="text-3xl font-bold text-white font-display">500+</div>
               <div className="text-xs text-silver mt-1">Pelanggan Puas</div>
             </div>
           </div>
