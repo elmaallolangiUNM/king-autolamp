@@ -118,10 +118,6 @@ export default function ContactPage() {
                   <div>
                     <h3 className="text-white font-semibold mb-2">Lokasi Toko</h3>
                     <p className="text-gray-mid text-sm mb-4">{storeConfig.store_address}</p>
-                    <p className="text-gray-mid text-xs">
-                      <br />
-                      (NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL)
-                    </p>
                   </div>
                   <a
                     href="https://maps.app.goo.gl/8CRAoimUK1a7dbuy8"
