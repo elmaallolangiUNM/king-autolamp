@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { ShoppingCart, Menu, X } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import clsx from 'clsx';
@@ -19,6 +20,7 @@ export default function Navbar() {
   const { totalItems } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -51,15 +53,24 @@ export default function Navbar() {
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="px-4 py-2 text-sm font-medium text-silver-light hover:text-white hover:bg-white/5 rounded transition-all duration-150"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isActive =
+                link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={clsx(
+                    'px-4 py-2 text-sm font-medium rounded transition-all duration-150',
+                    isActive
+                      ? 'bg-primary text-white font-semibold'
+                      : 'text-silver-light hover:text-white hover:bg-white/5'
+                  )}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Cart + hamburger */}
@@ -93,16 +104,25 @@ export default function Navbar() {
       {/* Mobile menu */}
       {menuOpen && (
         <div className="md:hidden bg-dark-200 border-t border-white/10 px-4 pb-4">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="flex items-center px-4 py-3 text-sm font-medium text-silver-light hover:text-white hover:bg-white/5 rounded transition-all"
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const isActive =
+              link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={clsx(
+                  'flex items-center px-4 py-3 text-sm font-medium rounded transition-all',
+                  isActive
+                    ? 'bg-primary text-white font-semibold'
+                    : 'text-silver-light hover:text-white hover:bg-white/5'
+                )}
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
           <Link
             href="/cart"
             className="flex items-center gap-2 px-4 py-3 text-sm font-medium text-primary"
