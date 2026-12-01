@@ -282,7 +282,7 @@ export default function HomeClient({ initialProducts, initialCategories, initial
             </div>
           )}
 
-          <div className="mt-10 grid grid-cols-2 gap-4 border border-white/5 rounded-2xl bg-dark-200 p-6 place-items-center">
+          <div className="mt-10 flex flex-wrap justify-center items-center gap-12 sm:gap-20 border border-white/5 rounded-2xl bg-dark-200 p-6">
             {[{ value: '100+', label: 'Unit Terpasang' }, { value: '100%', label: 'Kepuasan Pelanggan' }].map((s) => (
               <div key={s.label} className="text-center">
                 <div className="text-2xl md:text-3xl font-bold text-white font-display">{s.value}</div>
