@@ -59,8 +59,8 @@ const EMPTY_PRODUCT: Omit<Product, 'id' | 'created_at'> = {
 export default function AdminDashboard() {
   const router = useRouter();
   const [tab, setTab] = useState<AdminTab>('products');
-  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
-  const [loading, setLoading] = useState(false);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [isNewProduct, setIsNewProduct] = useState(false);
@@ -74,14 +74,14 @@ export default function AdminDashboard() {
   const [uploadingImage, setUploadingImage] = useState(false);
 
   // Categories state
-  const [categories, setCategories] = useState<CategoryItem[]>(DEFAULT_CATEGORIES);
+  const [categories, setCategories] = useState<CategoryItem[]>([]);
   const [editingCategory, setEditingCategory] = useState<CategoryItem | null>(null);
   const [isNewCategory, setIsNewCategory] = useState(false);
   const [savingCategory, setSavingCategory] = useState(false);
   const [uploadingCategoryImage, setUploadingCategoryImage] = useState(false);
 
   // Projects state
-  const [projects, setProjects] = useState<ProjectItem[]>(DEFAULT_PROJECTS);
+  const [projects, setProjects] = useState<ProjectItem[]>([]);
   const [editingProject, setEditingProject] = useState<ProjectItem | null>(null);
   const [isNewProject, setIsNewProject] = useState(false);
   const [savingProject, setSavingProject] = useState(false);
@@ -115,6 +115,7 @@ export default function AdminDashboard() {
       }
     } catch (err) {
       console.warn('API error, using initial products fallback:', err);
+      setProducts((prev) => (prev.length === 0 ? INITIAL_PRODUCTS : prev));
     } finally {
       setLoading(false);
     }
@@ -131,6 +132,7 @@ export default function AdminDashboard() {
       }
     } catch (err) {
       console.warn('Category API error, using default fallback:', err);
+      setCategories((prev) => (prev.length === 0 ? DEFAULT_CATEGORIES : prev));
     }
   };
 
@@ -145,6 +147,7 @@ export default function AdminDashboard() {
       }
     } catch (err) {
       console.warn('Project API error, using default fallback:', err);
+      setProjects((prev) => (prev.length === 0 ? DEFAULT_PROJECTS : prev));
     }
   };
 
@@ -867,7 +870,9 @@ export default function AdminDashboard() {
                 <div>
                   <h2 className="text-white text-xl font-bold">Katalog Produk</h2>
                   <p className="text-silver text-sm mt-0.5">
-                    Total {products.length} produk terdaftar di sistem KING AUTOLAMP
+                    {loading && products.length === 0
+                      ? 'Memuat data produk terbaru...'
+                      : `Total ${products.length} produk terdaftar di sistem KING AUTOLAMP`}
                   </p>
                 </div>
                 <button
@@ -894,7 +899,16 @@ export default function AdminDashboard() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-white/5">
-                      {products.length === 0 ? (
+                      {loading && products.length === 0 ? (
+                        <tr>
+                          <td colSpan={7} className="py-12 text-center text-silver">
+                            <div className="inline-flex items-center gap-2.5">
+                              <RefreshCw className="w-4 h-4 animate-spin text-primary" />
+                              <span>Memuat daftar produk terbaru...</span>
+                            </div>
+                          </td>
+                        </tr>
+                      ) : products.length === 0 ? (
                         <tr>
                           <td colSpan={7} className="py-12 text-center text-gray-mid">
                             Belum ada produk. Klik tombol &ldquo;Tambah Produk Baru&rdquo; untuk menambahkan.
